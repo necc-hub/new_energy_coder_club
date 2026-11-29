@@ -92,6 +92,10 @@ def main() -> int:
         default="docs/nec-quickstart/out",
         help="Output directory for logs.",
     )
+    parser.add_argument(
+        "--plot", choices=["ascii", "off"], default="ascii",
+        help="How to render the trajectory.",
+    )
     args = parser.parse_args()
     if args.seconds <= 0:
         raise SystemExit("--seconds must be > 0")
@@ -124,10 +128,11 @@ def main() -> int:
     print(f"Distance (sim): {dist:.2f} m")
     print(f"Final pose    : x={state.x:.2f}, y={state.y:.2f}, theta={state.theta:.2f} rad")
     print(f"Log saved     : {csv_path}")
-    print()
-    print("Trajectory (ASCII):")
-    print(ascii_plot(points))
-    print()
+    if args.plot == "ascii":
+        print()
+        print("Trajectory (ASCII):")
+        print(ascii_plot(points))
+        print()
     print("Next step: submit a PR!  -> docs/start-here/60min.md")
     return 0
 
